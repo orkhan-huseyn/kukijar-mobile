@@ -6,8 +6,9 @@ import { api } from '../../src/api/client';
 import type { Reactions, Thread } from '../../src/api/types';
 import { Avatar } from '../../src/components/Avatar';
 import { ChunkHtml } from '../../src/components/ChunkHtml';
-import { BackIcon, SmileIcon } from '../../src/components/icons';
+import { BackIcon, ChevronRight, SmileIcon } from '../../src/components/icons';
 import { MyReaction, ReactionSummary, SaveButton, ShareButton } from '../../src/components/Reactions';
+import { WhoReacted } from '../../src/components/WhoReacted';
 import { ago } from '../../src/lib/format';
 import { KINDS, colors, fonts } from '../../src/theme';
 
@@ -17,6 +18,7 @@ export default function CookieThread() {
   const [t, setT] = useState<Thread | null>(null);
   const [error, setError] = useState('');
   const [tray, setTray] = useState(false);
+  const [who, setWho] = useState(false);
 
   useEffect(() => {
     api<Thread>(`/api/v1/posts/${id}`).then(setT, (e) => setError(e.message));
@@ -65,7 +67,7 @@ export default function CookieThread() {
             <Text style={s.title} numberOfLines={1}>
               {t.track.title}
             </Text>
-            <Text style={s.muted}>{t.author.name}</Text>
+            <Text style={s.muted}>{t.own ? 'You' : t.author.name}</Text>
           </Pressable>
           <View style={{ width: 96, alignItems: 'flex-end' }}>
             {!t.own && (
@@ -130,11 +132,23 @@ export default function CookieThread() {
             </Pressable>
           )
         )}
-        <ReactionSummary r={t.reactions} />
+        {t.own && t.reactors ? (
+          <Pressable
+            accessibilityLabel={`${t.reactions.summary || 'No reactions yet'}. See who reacted`}
+            onPress={() => setWho(true)}
+            style={{ height: 44, paddingLeft: 4, paddingRight: 8, flexDirection: 'row', alignItems: 'center', gap: 4 }}
+          >
+            {t.reactions.top.length ? <ReactionSummary r={t.reactions} /> : <Text style={s.muted}>No reactions yet</Text>}
+            <ChevronRight />
+          </Pressable>
+        ) : (
+          <ReactionSummary r={t.reactions} />
+        )}
         <View style={{ flex: 1 }} />
         <SaveButton saved={t.saved} onPress={() => toggle('saved')} />
         <ShareButton url={t.share_url} />
       </View>
+      <WhoReacted thread={t} visible={who} onClose={() => setWho(false)} />
     </View>
   );
 }

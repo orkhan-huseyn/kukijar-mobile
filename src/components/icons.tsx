@@ -34,7 +34,13 @@ export const BackIcon = ({ size = 22, color = colors.ink }: P) => (
   </Svg>
 );
 
-export const ChevronDown = ({ size = 16, color = colors.text }: P) => (
+export const ChevronRight = ({ size = 14, color = colors.text2 }: P) => (
+  <Svg {...base(size, color, 2.4)}>
+    <Path d="m9 5 7 7-7 7" />
+  </Svg>
+);
+
+export const ChevronDown =({ size = 16, color = colors.text }: P) => (
   <Svg {...base(size, color, 2)}>
     <Path d="m7 10 5 5 5-5" />
   </Svg>

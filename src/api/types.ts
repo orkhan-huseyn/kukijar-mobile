@@ -56,6 +56,13 @@ export type Thread = {
   saved: boolean;
   own: boolean;
   share_url: string;
+  // The author only.
+  reactors?: {
+    counts: Record<string, number>;
+    total: number;
+    people: (Person & { kind: string; at: string; track_title: string })[];
+  };
+  slop_reasons?: { text: string; at: string }[];
 };
 
 export type Standing = {
