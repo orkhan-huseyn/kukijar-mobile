@@ -47,6 +47,13 @@ export const authorColors: Record<string, { solid: string; bg: string; fg: strin
 
 export const authorColor = (name?: string) => authorColors[name ?? ''] ?? authorColors.violet;
 
+export const STATUS = {
+  active: { label: 'Active', help: 'Still learning and posting', dot: '#17663a', glyph: '●', bg: '#e3f4e8', fg: '#17663a' },
+  paused: { label: 'Paused', help: 'Taking a break, back later', dot: '#8a8478', glyph: 'II', bg: '#f0ece4', fg: '#3d3a35' },
+  completed: { label: 'Completed', help: 'Finished; stays readable', dot: '#234ea0', glyph: '✓', bg: '#e6eefb', fg: '#234ea0' },
+} as const;
+export type StatusKey = keyof typeof STATUS;
+
 // The reaction tray, in order; matches the API's reaction kind enum (Slop set apart, last).
 export const KINDS = [
   { id: 'sweet', emoji: '🍪', label: 'Sweet' },

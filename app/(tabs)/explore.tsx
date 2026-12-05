@@ -3,6 +3,8 @@ import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '../../src/api/client';
 import type { Activity, Person, TrackRef } from '../../src/api/types';
+import { router } from 'expo-router';
+import { ActivityStrip } from '../../src/components/ActivityStrip';
 import { Avatar } from '../../src/components/Avatar';
 import { ChunkHtml } from '../../src/components/ChunkHtml';
 import { TAB_BAR_SPACE } from '../../src/components/TabBar';
@@ -16,17 +18,6 @@ const SORTS = [
   ['network', 'Your network'],
   ['new', 'Newest'],
 ] as const;
-
-// GitHub-style strip: one square per week, last 12 weeks.
-function ActivityStrip({ a }: { a: Activity }) {
-  return (
-    <View style={{ flexDirection: 'row', gap: 3 }} accessible accessibilityLabel={`Posted in ${a.active} of the last 12 weeks`}>
-      {a.weeks.map((on, i) => (
-        <View key={i} style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: on ? colors.activity[3] : colors.activity[0] }} />
-      ))}
-    </View>
-  );
-}
 
 export default function Explore() {
   const insets = useSafeAreaInsets();
@@ -81,12 +72,12 @@ export default function Explore() {
           <View style={s.card}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <Avatar person={t.owner} />
-              <View style={{ flex: 1 }}>
+              <Pressable accessibilityRole="link" onPress={() => router.push(`/track/${t.owner.handle}/${t.slug}`)} style={{ flex: 1 }}>
                 <Text style={s.title} numberOfLines={2}>
                   {t.title}
                 </Text>
                 <Text style={s.muted}>{t.owner.name}</Text>
-              </View>
+              </Pressable>
               <Pressable onPress={() => follow(t)} style={[s.follow, t.following && { backgroundColor: colors.divider }]}>
                 <Text style={[s.followText, t.following && { color: colors.text }]}>{t.following ? 'Following' : 'Follow'}</Text>
               </Pressable>
