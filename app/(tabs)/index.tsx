@@ -3,7 +3,10 @@ import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '../../src/api/client';
 import type { Card, FeedPage } from '../../src/api/types';
+import { router } from 'expo-router';
+import { useSession } from '../../src/auth/session';
 import { CookieCard } from '../../src/components/CookieCard';
+import { BellIcon } from '../../src/components/icons';
 import { Logo } from '../../src/components/Logo';
 import { TAB_BAR_SPACE } from '../../src/components/TabBar';
 import { usePaged } from '../../src/lib/usePaged';
@@ -13,6 +16,7 @@ const fetchFeed = (p: string) => api<FeedPage>(p);
 
 export default function Feed() {
   const insets = useSafeAreaInsets();
+  const { me } = useSession();
   const [track, setTrack] = useState('');
   const feed = usePaged<Card, FeedPage>(track ? `/api/v1/feed?track=${encodeURIComponent(track)}` : '/api/v1/feed', fetchFeed);
   const chips = feed.first?.following ?? [];
@@ -46,6 +50,14 @@ export default function Feed() {
       <View style={[s.header, { paddingTop: insets.top }]}>
         <View style={s.bar}>
           <Logo />
+          <Pressable
+            accessibilityLabel={me?.unread ? 'Notifications, new since your last visit' : 'Notifications'}
+            onPress={() => router.push('/notifications')}
+            style={s.bell}
+          >
+            <BellIcon />
+            {me?.unread && <View style={s.unread} />}
+          </Pressable>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips} accessibilityRole="tablist">
           {[{ id: '', title: 'All followed', color: '' }, ...chips.map((c) => ({ id: c.id!, title: c.title, color: c.owner.color }))].map((c) => {
@@ -84,6 +96,8 @@ export default function Feed() {
 const s = StyleSheet.create({
   header: { backgroundColor: colors.bar, borderBottomWidth: 1, borderBottomColor: colors.border },
   bar: { height: 48, paddingLeft: 16, paddingRight: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  bell: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  unread: { position: 'absolute', top: 11, right: 12, width: 9, height: 9, borderRadius: 5, backgroundColor: colors.ink, borderWidth: 2, borderColor: colors.bar },
   chips: { gap: 8, paddingTop: 4, paddingHorizontal: 16, paddingBottom: 12 },
   chip: {
     height: 34,

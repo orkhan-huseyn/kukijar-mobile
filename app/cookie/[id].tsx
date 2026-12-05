@@ -61,12 +61,12 @@ export default function CookieThread() {
             <BackIcon />
             <Text style={s.backText}>Back</Text>
           </Pressable>
-          <View style={{ flex: 1, alignItems: 'center' }}>
+          <Pressable accessibilityRole="link" onPress={() => router.push(`/track/${t.author.handle}/${t.track.slug}`)} style={{ flex: 1, alignItems: 'center' }}>
             <Text style={s.title} numberOfLines={1}>
               {t.track.title}
             </Text>
             <Text style={s.muted}>{t.author.name}</Text>
-          </View>
+          </Pressable>
           <View style={{ width: 96, alignItems: 'flex-end' }}>
             {!t.own && (
               <Pressable onPress={() => toggle('following')} style={[s.follow, t.following && { backgroundColor: colors.divider }]}>
@@ -79,7 +79,9 @@ export default function CookieThread() {
 
       <ScrollView contentContainerStyle={{ paddingVertical: 16, paddingHorizontal: 20, paddingBottom: 140, gap: 14 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-          <Avatar person={t.author} size={40} />
+          <Pressable accessibilityLabel={`${t.author.name}'s profile`} onPress={() => router.push(`/user/${t.author.handle}`)}>
+            <Avatar person={t.author} size={40} />
+          </Pressable>
           <View>
             <Text style={s.name}>
               {t.author.name} <Text style={s.handle}>@{t.author.handle} · {ago(t.created_at)}</Text>

@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ActionSheetIOS, Alert, Image, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { api } from '../api/client';
 import type { Card, CardPage, Profile } from '../api/types';
 import { useSession } from '../auth/session';
@@ -43,9 +43,12 @@ export function ProfileView({ handle }: { handle: string }) {
   const isMe = me?.handle === handle;
 
   const load = useCallback(() => api<Profile>(`/api/v1/users/${handle}`).then(setP, (e) => setError(e.message)), [handle]);
-  useEffect(() => {
-    load();
-  }, [load]);
+  // Load on every focus, so a new or edited track shows when you come back.
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load]),
+  );
 
   const followAll = !!p?.follow.all;
   const followed = new Set(p?.follow.tracks ?? []);
