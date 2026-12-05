@@ -24,6 +24,8 @@ function Routes() {
       </Stack.Protected>
       <Stack.Protected guard={status === 'ready'}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="cookie/[id]" />
+        <Stack.Screen name="compose" options={{ presentation: 'modal' }} />
       </Stack.Protected>
     </Stack>
   );
