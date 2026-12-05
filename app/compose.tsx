@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ActionSheetIOS, Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { api } from '../src/api/client';
 import type { Profile } from '../src/api/types';
 import { useSession } from '../src/auth/session';
@@ -27,7 +27,8 @@ export default function Compose() {
   const { me, refreshMe } = useSession();
   const insets = useSafeAreaInsets();
   const [tracks, setTracks] = useState<Profile['tracks']>([]);
-  const [trackId, setTrackId] = useState('');
+  const params = useLocalSearchParams<{ track?: string }>();
+  const [trackId, setTrackId] = useState(params.track ?? '');
   const [chunks, setChunks] = useState(['']);
   const [active, setActive] = useState(0);
   const [busy, setBusy] = useState(false);

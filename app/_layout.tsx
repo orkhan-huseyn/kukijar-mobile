@@ -25,6 +25,11 @@ function Routes() {
       <Stack.Protected guard={status === 'ready'}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="cookie/[id]" />
+        <Stack.Screen name="user/[handle]" />
+        <Stack.Screen name="track/[handle]/[slug]" />
+        <Stack.Screen name="track-followers/[id]" />
+        <Stack.Screen name="notifications" />
+        <Stack.Screen name="track-form" options={{ presentation: 'modal' }} />
         <Stack.Screen name="compose" options={{ presentation: 'modal' }} />
       </Stack.Protected>
     </Stack>

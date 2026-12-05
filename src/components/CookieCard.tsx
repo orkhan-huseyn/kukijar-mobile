@@ -9,7 +9,8 @@ import { ChunkHtml } from './ChunkHtml';
 import { MyReaction, ReactionSummary, SaveButton, ShareButton } from './Reactions';
 
 // A cookie in a list: first chunk only; tapping opens the full thread.
-export function CookieCard({ card, onChange }: { card: Card; onChange: (c: Card) => void }) {
+// On a track page the author and track are already on screen, so `inTrack` shows only the age.
+export function CookieCard({ card, onChange, inTrack }: { card: Card; onChange: (c: Card) => void; inTrack?: boolean }) {
   const toggleSave = async () => {
     const saved = !card.saved;
     onChange({ ...card, saved });
@@ -28,17 +29,23 @@ export function CookieCard({ card, onChange }: { card: Card; onChange: (c: Card)
         onPress={() => router.push(`/cookie/${card.id}`)}
         style={s.body}
       >
-        <View style={s.byline}>
-          <Avatar person={card.author} />
-          <View style={{ flex: 1 }}>
-            <Text style={s.name} numberOfLines={1}>
-              {card.author.name} <Text style={s.when}>· {ago(card.created_at)}</Text>
-            </Text>
-            <Text style={s.track} numberOfLines={1}>
-              {card.track.title}
-            </Text>
+        {inTrack ? (
+          <Text style={[s.when, { fontSize: 13 }]}>{ago(card.created_at)}</Text>
+        ) : (
+          <View style={s.byline}>
+            <Pressable accessibilityLabel={`${card.author.name}'s profile`} onPress={() => router.push(`/user/${card.author.handle}`)}>
+              <Avatar person={card.author} />
+            </Pressable>
+            <View style={{ flex: 1 }}>
+              <Text style={s.name} numberOfLines={1}>
+                {card.author.name} <Text style={s.when}>· {ago(card.created_at)}</Text>
+              </Text>
+              <Text style={s.track} numberOfLines={1} onPress={() => router.push(`/track/${card.author.handle}/${card.track.slug}`)}>
+                {card.track.title}
+              </Text>
+            </View>
           </View>
-        </View>
+        )}
         {card.folded ? (
           <Text style={s.folded}>Folded by readers.</Text>
         ) : (
