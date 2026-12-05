@@ -47,6 +47,16 @@ export const authorColors: Record<string, { solid: string; bg: string; fg: strin
 
 export const authorColor = (name?: string) => authorColors[name ?? ''] ?? authorColors.violet;
 
+// The reaction tray, in order; matches the API's reaction kind enum (Slop set apart, last).
+export const KINDS = [
+  { id: 'sweet', emoji: '🍪', label: 'Sweet' },
+  { id: 'insight', emoji: '💡', label: 'Insightful' },
+  { id: 'dope', emoji: '🔥', label: 'Dope' },
+  { id: 'curious', emoji: '👀', label: 'Interesting' },
+  { id: 'learned', emoji: '🧠', label: 'Learned this' },
+  { id: 'slop', emoji: '🗑️', label: 'Slop' },
+];
+
 // Tinted circle behind your own reaction.
 export const reactionTint: Record<string, { bg: string; ring: string }> = {
   sweet: { bg: '#f7ecdf', ring: '#c9965f' },
