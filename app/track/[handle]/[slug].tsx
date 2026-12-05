@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { ActionSheetIOS, Alert, FlatList, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import Svg, { Path } from 'react-native-svg';
 import { API_URL, api } from '../../../src/api/client';
@@ -26,6 +26,14 @@ export default function TrackScreen() {
   const [sheet, setSheet] = useState(false);
   const [toast, setToast] = useState('');
   const update = useCallback((c: Card) => page.setItems((xs) => xs.map((x) => (x.id === c.id ? c : x))), [page.setItems]);
+  // Reload when coming back from Edit or the composer (the first focus is the initial load).
+  const seen = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (seen.current) page.reload();
+      seen.current = true;
+    }, [page.reload]),
+  );
 
   const d = page.first;
   if (!d) return <View style={[s.root, { paddingTop: insets.top + 60, alignItems: 'center' }]}>{!!page.error && <Text style={s.muted}>{page.error}</Text>}</View>;
