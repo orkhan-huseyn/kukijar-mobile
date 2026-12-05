@@ -1,5 +1,5 @@
-// On a phone, localhost is the phone itself: set EXPO_PUBLIC_API_URL to the server's LAN or public URL.
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8080').replace(/\/$/, '');
+// Production by default; set EXPO_PUBLIC_API_URL (e.g. http://localhost:8080) to use a local server.
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'https://kukijar.xyz').replace(/\/$/, '');
 
 export class ApiError extends Error {
   constructor(
