@@ -136,7 +136,14 @@ export const ListIcon = ({ size = 20, color = colors.text }: P) => (
   </Svg>
 );
 
-export const ImageIcon =({ size = 20, color = colors.text }: P) => (
+export const GearIcon = ({ size = 23, color = colors.ink }: P) => (
+  <Svg {...base(size, color)}>
+    <Circle cx="12" cy="12" r="3" />
+    <Path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+  </Svg>
+);
+
+export const ImageIcon = ({ size = 20, color = colors.text }: P) => (
   <Svg {...base(size, color)}>
     <Rect x="3" y="4" width="18" height="16" rx="3" />
     <Circle cx="9" cy="10" r="1.8" />
