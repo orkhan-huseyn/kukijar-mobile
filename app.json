@@ -8,8 +8,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.kukijar.app",
-      "usesAppleSignIn": true
+      "bundleIdentifier": "com.kukijar.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -28,7 +27,6 @@
       "expo-router",
       "expo-secure-store",
       "expo-web-browser",
-      "expo-apple-authentication",
       "expo-font"
     ],
     "scheme": "kukijar",

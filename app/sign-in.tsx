@@ -7,6 +7,8 @@ import { Logo } from '../src/components/Logo';
 import { useSession } from '../src/auth/session';
 import { colors, fonts } from '../src/theme';
 
+const APPLE_SIGN_IN = false;
+
 export default function SignIn() {
   const { signInWeb, signInApple } = useSession();
   const [busy, setBusy] = useState(false);
@@ -35,7 +37,8 @@ export default function SignIn() {
         </Text>
         <Text style={s.lead}>Follow the tracks you want, react and save. New here? Signing in creates your account.</Text>
 
-        {Platform.OS === 'ios' && (
+        {/* shortcut: Apple sign-in is off until there's an Apple Developer account; to turn it back on, set APPLE_SIGN_IN to true and restore usesAppleSignIn + the expo-apple-authentication plugin in app.json. */}
+        {APPLE_SIGN_IN && Platform.OS === 'ios' && (
           <AppleAuthentication.AppleAuthenticationButton
             buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
             buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
