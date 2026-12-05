@@ -9,6 +9,25 @@ import {
   Inter_800ExtraBold,
 } from '@expo-google-fonts/inter';
 import { JetBrainsMono_400Regular } from '@expo-google-fonts/jetbrains-mono';
+import { SessionProvider, useSession } from '../src/auth/session';
+
+function Routes() {
+  const { status } = useSession();
+  if (status === 'loading') return null;
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={status === 'signedOut'}>
+        <Stack.Screen name="sign-in" />
+      </Stack.Protected>
+      <Stack.Protected guard={status === 'onboarding'}>
+        <Stack.Screen name="onboarding" />
+      </Stack.Protected>
+      <Stack.Protected guard={status === 'ready'}>
+        <Stack.Screen name="(tabs)" />
+      </Stack.Protected>
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   const [loaded] = useFonts({
@@ -22,9 +41,9 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    <>
+    <SessionProvider>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }} />
-    </>
+      <Routes />
+    </SessionProvider>
   );
 }
