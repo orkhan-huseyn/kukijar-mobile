@@ -104,7 +104,39 @@ export const MeIcon = ({ size = 24, color = colors.text, filled }: P) => (
   </Svg>
 );
 
-export const ImageIcon = ({ size = 20, color = colors.text }: P) => (
+export const CodeIcon = ({ size = 20, color = colors.text }: P) => (
+  <Svg {...base(size, color, 1.9)}>
+    <Path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
+  </Svg>
+);
+
+export const CodeBlockIcon = ({ size = 20, color = colors.text }: P) => (
+  <Svg {...base(size, color)}>
+    <Rect x="3" y="4" width="18" height="16" rx="3" />
+    <Path d="m9 10-2 2 2 2M15 10l2 2-2 2" />
+  </Svg>
+);
+
+export const QuoteIcon = ({ size = 20, color = colors.text }: P) => (
+  <Svg {...base(size, color, 1.9)}>
+    <Path d="M5 5v14M10 8h9M10 12h9M10 16h6" />
+  </Svg>
+);
+
+export const LinkIcon = ({ size = 20, color = colors.text }: P) => (
+  <Svg {...base(size, color, 1.9)}>
+    <Path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+    <Path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+  </Svg>
+);
+
+export const ListIcon = ({ size = 20, color = colors.text }: P) => (
+  <Svg {...base(size, color, 2.2)}>
+    <Path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
+  </Svg>
+);
+
+export const ImageIcon =({ size = 20, color = colors.text }: P) => (
   <Svg {...base(size, color)}>
     <Rect x="3" y="4" width="18" height="16" rx="3" />
     <Circle cx="9" cy="10" r="1.8" />
