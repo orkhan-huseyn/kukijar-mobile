@@ -1,16 +1,13 @@
 import { useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as AppleAuthentication from 'expo-apple-authentication';
 import Svg, { Path } from 'react-native-svg';
 import { Logo } from '../src/components/Logo';
 import { useSession } from '../src/auth/session';
 import { colors, fonts } from '../src/theme';
 
-const APPLE_SIGN_IN = false;
-
 export default function SignIn() {
-  const { signInWeb, signInApple } = useSession();
+  const { signInWeb } = useSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -37,16 +34,7 @@ export default function SignIn() {
         </Text>
         <Text style={s.lead}>Follow the tracks you want, react and save. New here? Signing in creates your account.</Text>
 
-        {/* shortcut: Apple sign-in is off until there's an Apple Developer account; to turn it back on, set APPLE_SIGN_IN to true and restore usesAppleSignIn + the expo-apple-authentication plugin in app.json. */}
-        {APPLE_SIGN_IN && Platform.OS === 'ios' && (
-          <AppleAuthentication.AppleAuthenticationButton
-            buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-            buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-            cornerRadius={12}
-            style={{ height: 52 }}
-            onPress={run(signInApple)}
-          />
-        )}
+        {/* shortcut: Sign in with Apple is removed until there's a paid Apple Developer account (the package adds an entitlement Personal Teams can't sign); restore it from git (commit 8ef0267) then. */}
         <Pressable disabled={busy} onPress={run(() => signInWeb('github'))} style={[s.btn, { backgroundColor: '#17151f' }]}>
           <Svg width={20} height={20} viewBox="0 0 16 16" fill="#fff">
             <Path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z" />

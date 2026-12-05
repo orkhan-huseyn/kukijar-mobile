@@ -2,7 +2,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import * as SecureStore from 'expo-secure-store';
 import * as WebBrowser from 'expo-web-browser';
 import * as Crypto from 'expo-crypto';
-import * as AppleAuthentication from 'expo-apple-authentication';
 import { API_URL, ApiError, api, setToken, setUnauthorizedHandler } from '../api/client';
 import type { Me, Token } from '../api/types';
 
@@ -15,7 +14,6 @@ type Session = {
   me: Me | null;
   suggestedName: string;
   signInWeb: (provider: 'github' | 'google') => Promise<void>;
-  signInApple: () => Promise<void>;
   onboard: (handle: string, displayName: string, color?: string) => Promise<void>;
   refreshMe: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -93,36 +91,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [accept],
   );
 
-  const signInApple = useCallback(async () => {
-    const nonce = randomString();
-    const hashed = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, nonce);
-    let cred: AppleAuthentication.AppleAuthenticationCredential;
-    try {
-      cred = await AppleAuthentication.signInAsync({
-        requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME, AppleAuthentication.AppleAuthenticationScope.EMAIL],
-        nonce: hashed,
-      });
-    } catch (e: any) {
-      if (e?.code === 'ERR_REQUEST_CANCELED') return;
-      throw e;
-    }
-    const name = [cred.fullName?.givenName, cred.fullName?.familyName].filter(Boolean).join(' ');
-    await accept(
-      await api<Token>('/api/v1/auth/apple', {
-        method: 'POST',
-        body: { identity_token: cred.identityToken, nonce, ...(name ? { name } : {}) },
-      }),
-    );
-  }, [accept]);
-
   const onboard = useCallback(async (handle: string, display_name: string, color?: string) => {
     setMe(await api<Me>('/api/v1/me', { method: 'POST', body: { handle, display_name, color: color ?? '' } }));
     setStatus('ready');
   }, []);
 
   const value = useMemo(
-    () => ({ status, me, suggestedName, signInWeb, signInApple, onboard, refreshMe: loadMe, signOut }),
-    [status, me, suggestedName, signInWeb, signInApple, onboard, loadMe, signOut],
+    () => ({ status, me, suggestedName, signInWeb, onboard, refreshMe: loadMe, signOut }),
+    [status, me, suggestedName, signInWeb, onboard, loadMe, signOut],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
